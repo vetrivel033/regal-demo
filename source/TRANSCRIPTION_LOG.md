@@ -14,3 +14,9 @@ Layout choices (not logged as fixes, no change to the code): the printed listing
 | 2 | 218 (FUNC, `GF=`) | `DARCOS(...)` | `DACOS(...)` | Same: `DARCOS` not available in gfortran; `DACOS` is the standard intrinsic. |
 
 No other changes. Misprints in the printed comments (for example `INIUT..`, `AREAL`, `BACA`, `SAIP`, `DIFFEVERTIVE`, `UDDERCUTTING`) were left as printed. The commented-out debug `WRITE` statements are kept as printed; one of them references variables (`A2`, `A3`) that are not defined, which does not matter because it is a comment.
+
+## Verified against scan, kept as printed
+
+| Line (our file) | As printed (and kept) | Note |
+|-----------------|-----------------------|------|
+| 400 | `110 T=T+A(I,K)*WORK(K)` | Printed p.71 (PDF p.80) shows `WORK(K)`; the published Forsythe-Malcolm-Moler DECOMP has `WORK(I)`. Kept as printed. It affects only the condition estimate COND, which the program never uses, so no output depends on it. |

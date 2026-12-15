@@ -9,6 +9,8 @@ misalignment angle; block n (0-based) uses prefix "g<n>.".
   g<n>.range_lo_deg, g<n>.range_hi_deg, g<n>.working_range_found (1.0/0.0),
   g<n>.ke[<fee1>], .fee2[<fee1>], .rp[<fee1>], .rg[<fee1>]  (table rows)
   g<n>.angle[<range_lo>]  (working-range rows)
+  g<n>.unparsed_rows  non-blank table/range lines that could not be parsed
+  g<n>.duplicate_keys table/range rows whose key was already seen (overwrote a value)
 Generic "NAME = value" lines are returned as NAME: value.
 """
 import re
@@ -71,6 +73,8 @@ def parse_output(text: str) -> dict:
             p = f"g{g}."
             out[p + "misalignment_arcmin"] = _value(m.group(2))
             out[p + "working_range_found"] = 0.0
+            out[p + "unparsed_rows"] = 0.0
+            out[p + "duplicate_keys"] = 0.0
             continue
         if g < 0:
             m = _NAMED.match(line)
@@ -92,21 +96,32 @@ def parse_output(text: str) -> dict:
             out[p + "range_lo_deg"] = _value(m.group(1))
             out[p + "range_hi_deg"] = _value(m.group(2))
             out[p + "working_range_found"] = 1.0
+            in_table = in_range = False
             continue
         m = _MAXKE.search(line)
         if m:
             out[p + "max_kinematic_error_s"] = _value(m.group(1))
+            in_table = in_range = False
             continue
         if in_table:
             row = _fixed(line, 15)
             if row and len(row) == 5:
                 k = _key_angle(row[0])
+                if f"{p}ke[{k}]" in out:
+                    out[p + "duplicate_keys"] += 1.0
                 for name, v in zip(("fee2", "ke", "rp", "rg"), row[1:]):
                     out[f"{p}{name}[{k}]"] = v
+            elif line.strip():
+                out[p + "unparsed_rows"] += 1.0
             continue
         if in_range:
             m = _WROW.match(line)
-            if m:
-                out[f"{p}angle[{_key_angle(_value(m.group(1)))}]"] = _value(m.group(3))
+            if m and _is_token(m.group(1)) and _is_token(m.group(3)):
+                key = f"{p}angle[{_key_angle(_value(m.group(1)))}]"
+                if key in out:
+                    out[p + "duplicate_keys"] += 1.0
+                out[key] = _value(m.group(3))
+            elif line.strip():
+                out[p + "unparsed_rows"] += 1.0
             continue
     return out

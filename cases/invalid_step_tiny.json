@@ -1,6 +1,7 @@
 {
   "id": "invalid_step_tiny",
   "kind": "invalid",
+  "comparison": "exit_class_only",
   "inputs": {
     "pn": 10.0,
     "n1": 20,

@@ -1,0 +1,6 @@
+{
+  "invalid_step_tiny": {
+    "category": "legacy_defect",
+    "note": "Original program overruns its 99-element arrays (DIMENSION Z(99),ERR(99),ERROR(99)) when the step is this small and crashes; the converted code stops with a clear error instead. Behaviour change is deliberate and needs Regal approval."
+  }
+}

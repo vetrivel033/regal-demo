@@ -40,3 +40,6 @@ Reference data for the C# tests:
 
 ## Source mapping (`pipeline/build_mapping.py`)
 `python3 -m pipeline.build_mapping` writes `out/mapping.json`: `[{"fortran": {"file", "start", "end"}, "csharp": {"file", "start", "end", "member"}, "note"?}]`. C# line numbers are found from text anchors, not typed by hand; the script fails if an anchor disappears or if any executable Fortran line (from `out/coverage`) is not inside a mapped range. Run it after editing the C#.
+
+## Comparison (`pipeline/compare.py`)
+`python3 -m pipeline.compare` writes `out/validation.json` from `out/fortran` and `out/csharp`. Tolerances (with a `reason` each) are in `pipeline/tolerances.json`, matched by output-key pattern, first match wins. A key present on one side only fails (value `null` on the missing side). Each block also reports `g<n>.unparsed_rows` and `g<n>.duplicate_keys` (parser rows dropped or overwritten); non-zero fails. A case with `"comparison": "exit_class_only"` (in `cases/*.json`) is compared on exit class only (ok/error/crash/timeout). Every failing case needs an entry in `pipeline/discrepancies.json` (category from: conversion_defect, numerical_representation, legacy_defect, incomplete_requirement, test_environment, plus a text note).
