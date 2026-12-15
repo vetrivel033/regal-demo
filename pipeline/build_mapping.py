@@ -256,7 +256,7 @@ SPEC = [
      "'GO TO 160' (exact singularity) -> return 1.0E32."),
     (395, 407, L, "LuDecomposition.EstimateCondition",
      "for (int k = n - 2; k >= 0; k--)", "(work[m], work[k]) = (work[k], work[m]);",
-     "LEGACY DEFECT kept: line 400 reads WORK(K) where Forsythe-Malcolm-Moler have WORK(I). It only changes "
+     "LEGACY DEFECT kept: line 400 reads WORK(K), a constant in I, where the analogous loop at line 390 uses WORK(I); it appears to be a misprint. It only changes "
      "COND, which NONLIN never uses, so outputs are unaffected. 'GO TO 120' (no swap) -> if."),
     (409, 418, L, "LuDecomposition.EstimateCondition",
      "double ynorm = 0.0;", "znorm = znorm + Math.Abs(work[i]);", "CALL SOLVE on WORK -> SolveInPlace."),

@@ -19,4 +19,4 @@ No other changes. Misprints in the printed comments (for example `INIUT..`, `ARE
 
 | Line (our file) | As printed (and kept) | Note |
 |-----------------|-----------------------|------|
-| 400 | `110 T=T+A(I,K)*WORK(K)` | Printed p.71 (PDF p.80) shows `WORK(K)`; the published Forsythe-Malcolm-Moler DECOMP has `WORK(I)`. Kept as printed. It affects only the condition estimate COND, which the program never uses, so no output depends on it. |
+| 400 | `110 T=T+A(I,K)*WORK(K)` | Printed p.71 (PDF p.80) shows `WORK(K)`; the analogous loop at line 390 (`80 T=T+A(I,K)*WORK(I)`) uses `WORK(I)`, so line 400 appears to be a misprint: as printed, the sum is a constant in I. Kept as printed. It affects only the condition estimate COND, which the program never uses, so no output depends on it. |

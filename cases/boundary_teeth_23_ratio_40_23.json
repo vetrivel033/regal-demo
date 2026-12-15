@@ -14,5 +14,5 @@
     "gammai_min": 5.0,
     "feei_deg": 1.0
   },
-  "source_note": "A reviewer's probe: N1=23, RMPG=40/23 gives no working range"
+  "source_note": "A reviewer's probe: N1=23, RMPG=40/23. With the 1 degree step, which does not divide the pitch for 23 teeth, ANGLE stays near 8.62 (below FII=9) and no working range is found"
 }

@@ -74,7 +74,7 @@
     "start": 60,
     "end": 62,
     "kind": "finding",
-    "text": "The report's worked example gives 23 and 40 teeth, but the listing hard-codes N1=20 and RMPG=2 (40 gear teeth). With the listing values the program gives 2.0360702 arc s for intersecting axes and 1.209672 for crossed axes at 5 arc minutes, matching the report's 2.0 and 1.2. With 23 and 40/23 no working range is found.",
+    "text": "The report's example uses 23 and 40 teeth; the listing hard-codes N1=20 and RMPG=2. With the listing values it gives 2.0360702 arc s for intersecting axes and 1.209672 for crossed axes, matching the report's 2.0 and 1.2. With 23 teeth the 1 degree step leaves ANGLE near 8.6231474, below FII, so no working range is found.",
     "verified": true,
     "evidence": [
       {
@@ -104,6 +104,18 @@
       {
         "type": "case",
         "ref": "boundary_teeth_23_ratio_40_23:g1.working_range_found"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L93-L96"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_teeth_23_ratio_40_23:g0.angle[0.0]"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_teeth_23_ratio_40_23:inputs.feei_deg"
       }
     ]
   },
@@ -970,7 +982,7 @@
     "start": 399,
     "end": 401,
     "kind": "finding",
-    "text": "Line 400 reads WORK(K) where the published Forsythe-Malcolm-Moler DECOMP has WORK(I). The printed listing shows WORK(K) and we kept it. It changes only the condition estimate COND, which NONLIN never uses, so no printed result depends on it. It ran 4620 times in the anchor case.",
+    "text": "Line 400 reads WORK(K), a constant in I, so the sum is A(I,K) times one value. The analogous loop at line 390 uses WORK(I); line 400 appears to be a misprint of it. We kept it as printed. It changes only the condition estimate COND, which NONLIN never uses. It ran 4620 times in the anchor case.",
     "verified": true,
     "evidence": [
       {
@@ -992,6 +1004,10 @@
       {
         "type": "mapping",
         "ref": "tca_program1.f:L395-L407"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L388-L390"
       }
     ]
   },

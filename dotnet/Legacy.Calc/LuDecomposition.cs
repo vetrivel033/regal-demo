@@ -117,7 +117,7 @@ public sealed class LuDecomposition
         {
             double t = 0.0;
             for (int i = k + 1; i < n; i++)
-                // LEGACY: line 400 reads WORK(K) where the published algorithm has WORK(I).
+                // LEGACY: line 400 reads WORK(K) where the analogous loop (line 390) uses WORK(I); it appears to be a misprint.
                 // Reproduced as-is; it only affects COND, which the program never uses.
                 t = t + a[i, k] * work[k];
             work[k] = t;
