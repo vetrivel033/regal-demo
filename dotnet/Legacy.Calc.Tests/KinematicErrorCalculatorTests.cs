@@ -30,7 +30,15 @@ public class KinematicErrorCalculatorTests
     [InlineData("anchor_crossed_5min")]
     public void Every_printed_value_matches_Fortran(string caseId)
     {
-        var fortran = TestData.FortranNumericOutputs(caseId);
+        var all = TestData.FortranNumericOutputs(caseId);
+        // Parser health counters (pipeline/parse_output.py); like pipeline/compare.py, they must be exactly 0.
+        var counters = all.Where(kv => kv.Key.EndsWith(".unparsed_rows", StringComparison.Ordinal)
+                                    || kv.Key.EndsWith(".duplicate_keys", StringComparison.Ordinal)).ToList();
+        Assert.NotEmpty(counters);
+        foreach (var (key, value) in counters)
+            Assert.True(value == 0.0, $"{key} = {value}, expected 0");
+        var counterKeys = counters.Select(kv => kv.Key).ToHashSet();
+        var fortran = all.Where(kv => !counterKeys.Contains(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value);
         var csharp = Flatten(new KinematicErrorCalculator().Calculate(TestData.Inputs(caseId)));
 
         Assert.Equal(fortran.Keys.Order(StringComparer.Ordinal), csharp.Keys.Order(StringComparer.Ordinal));
