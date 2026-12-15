@@ -1,0 +1,1192 @@
+[
+  {
+    "routine": "MAIN",
+    "start": 23,
+    "end": 28,
+    "kind": "explanation",
+    "text": "Declarations. IMPLICIT REAL*8 makes every variable starting A-H or O-Z double precision. Z, ERR and ERROR hold one misalignment angle's table, 99 entries each. Two COMMON blocks share the unknowns X, the solver work arrays and the gear data with FUNC and NONLIN instead of passing arguments.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L23-L28"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L23=1"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 29,
+    "end": 51,
+    "kind": "explanation",
+    "text": "Run-control constants. IN and NDBUG are set but never read. NC=100 is the Newton iteration limit, EPSI the residual accepted as zero, DELTA the relative step for numerical derivatives, NE=5 the number of unknowns, and DR converts degrees to radians.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L34-L51"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L45=1"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L51=1"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 52,
+    "end": 86,
+    "kind": "explanation",
+    "text": "Problem inputs, hard-coded: diametral pitch PN, pinion teeth N1, tooth ratio RMPG, pressure angle RKSI, center-distance factor COE, radius R of the axis used to generate the pinion surface, error-function constant CONST(1), misalignment type NMIS, number NG and step GAMMAI (arc minutes) of misalignment angles, pinion step FEEI. There is no READ; each test case edits these lines.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L55-L78"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L60=1"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L78=1"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:inputs.n1"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:inputs.feei_deg"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 60,
+    "end": 62,
+    "kind": "finding",
+    "text": "The report's worked example gives 23 and 40 teeth, but the listing hard-codes N1=20 and RMPG=2 (40 gear teeth). With the listing values the program gives 2.0360702 arc s for intersecting axes and 1.209672 for crossed axes at 5 arc minutes, matching the report's 2.0 and 1.2. With 23 and 40/23 no working range is found.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L60-L62"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.max_kinematic_error_s"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_crossed_5min:g1.max_kinematic_error_s"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:source_note"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_crossed_5min:source_note"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_teeth_23_ratio_40_23:source_note"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_teeth_23_ratio_40_23:g1.working_range_found"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 87,
+    "end": 96,
+    "kind": "explanation",
+    "text": "Derived values. RP and RG are the pitch radii, C the center distance scaled by COE. NCOEF is the number of FEEI steps in one pinion tooth pitch (360/N1 degrees); the table has N=2*NCOEF+1 rows centred on zero, and NT=NCOEF+1 one-pitch windows. FII is the gear's angular pitch in degrees.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L88-L96"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L93=1"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.ke[-18.0]"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.ke[18.0]"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 97,
+    "end": 102,
+    "kind": "explanation",
+    "text": "Sets the 3x3 matrix S to the identity, meaning aligned axes. S places the gear's coordinates in the frame used by FUNC.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L98-L102"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L100=9"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 103,
+    "end": 107,
+    "kind": "explanation",
+    "text": "Outer loop over misalignment angles. Angle number LL is GAMMAI*(LL-1) arc minutes, so the first is always zero. It is converted to radians for its cosine CG and sine SG, then back to arc minutes for the block header.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L103-L107"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L104=2"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g0.misalignment_arcmin"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.misalignment_arcmin"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 108,
+    "end": 115,
+    "kind": "explanation",
+    "text": "NMIS=1, crossed axes: prints the block header, then makes S a rotation by the misalignment angle about the y axis, the line joining the two centers, so the gear axis is skewed relative to the pinion axis.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L108-L115"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L240-L242"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_crossed_5min:L109=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_crossed_5min:L112=2"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 116,
+    "end": 124,
+    "kind": "explanation",
+    "text": "Any other NMIS, intersecting axes: prints the header, then makes S a rotation about the x axis, so the gear axis tilts in the plane containing both axes. NMIS is not checked: NMIS=3 also takes this branch.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L116-L124"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L117=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L120=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "boundary_nmis_3:L120=2"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_nmis_3:source_note"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 127,
+    "end": 137,
+    "kind": "explanation",
+    "text": "X(1)..X(4) are zeroed once per pass, so X(1), X(3) and X(4) start each row's Newton solve from the previous row's answer. Per row, X(7) is the pinion angle FEE1 (0 in pass 1), X(5) and X(2) get starting values from it, SF and CF hold its sine and cosine, and NONLIN solves the contact.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L127-L137"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L138-L138"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L128=20"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L137=76"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 127,
+    "end": 145,
+    "kind": "finding",
+    "text": "DO 25 L=1,2 runs the table loop twice. Pass 1 solves only at pinion angle 0, stores the gear angle as XIN, prints the column headings, and GO TO 25 ends the pass. Pass 2 builds the table relative to XIN. The C# makes these two explicit steps: SolveReferenceContact, then the table loop.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L127-L145"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L140=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L144=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L146=74"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L127-L127"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L144-L145"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 138,
+    "end": 145,
+    "kind": "explanation",
+    "text": "X(2)+X(3) is taken as the gear rotation (printed as FEE2). In pass 1 it is saved as XIN, the reference that later rows subtract, so the gear angle is zero at zero pinion angle.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L138-L145"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L140=2"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.fee2[0.0]"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 146,
+    "end": 154,
+    "kind": "explanation",
+    "text": "Pass 2 row: FEE2 is the gear rotation minus XIN, in degrees. K-ERROR is (FEE2 - FEE1/RMPG)*3600, the gear's lag or lead against an exact tooth-ratio drive, in arc seconds. FEE2 and the error go into Z and ERR; the row prints FEE1, FEE2, K-ERROR and the contact radii RP, RG.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L146-L154"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L127-L127"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L149=74"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L152=444"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.ke[0.0]"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.ke[-18.0]"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 155,
+    "end": 165,
+    "kind": "explanation",
+    "text": "For each start row I, ANGLE is the gear rotation over the next NCOEF rows, one pinion tooth pitch when that pitch is a whole number of steps. ERROR(I) is ANGLE minus the gear pitch FII, in arc seconds; it is then zero where the kinematic error is equal at both ends of the window.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L155-L165"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L161=38"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.angle[-9.0]"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 158,
+    "end": 158,
+    "kind": "finding",
+    "text": "Line 158 divides the pinion angle by the constant 2, not by RMPG, to label each window. The labels are gear angles only when RMPG=2. In ratio_1to1 the first window is labelled -9.0 though its gear angle is -18.0020733. Only the printed labels are affected; the working range uses Z.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L158-L159"
+      },
+      {
+        "type": "coverage",
+        "ref": "ratio_1to1:L158=38"
+      },
+      {
+        "type": "case",
+        "ref": "ratio_1to1:g1.angle[-9.0]"
+      },
+      {
+        "type": "case",
+        "ref": "ratio_1to1:g1.fee2[-18.0]"
+      },
+      {
+        "type": "case",
+        "ref": "ratio_1to1:inputs.rmpg"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 166,
+    "end": 175,
+    "kind": "explanation",
+    "text": "Searches for the first window where ERROR changes from positive to zero or negative. If none, it prints 'MESHING IS DISCONTINOUS' (spelling as printed), reports no working range and goes to the next angle.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L166-L175"
+      },
+      {
+        "type": "coverage",
+        "ref": "boundary_coe_0p95:L173=2"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_coe_0p95:g1.working_range_found"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L169=17"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 176,
+    "end": 189,
+    "kind": "explanation",
+    "text": "Takes whichever of the two windows has ERROR nearer zero. ET is the largest minus the smallest ERR over its NCOEF rows; both start at 0, so ET is at least the largest absolute error. Prints the window's gear angles Z as the working range and ET as the maximum kinematic error.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L176-L189"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L176=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L181=36"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.range_lo_deg"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.range_hi_deg"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.max_kinematic_error_s"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 190,
+    "end": 195,
+    "kind": "explanation",
+    "text": "End of both loops. After the last angle the program prints a final page feed (1H1, printed as '1') and stops.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L190-L195"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L192=1"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L194=1"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L192-L193"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 60,
+    "end": 78,
+    "kind": "finding",
+    "text": "Nothing checks the inputs. With tooth ratio 0, pressure angle 90 degrees or center-distance factor 0 the program still reaches STOP with exit code 0, printing NaN or overflow fields (*****) instead of an error. Only gfortran's floating-point exception note on stderr hints at trouble.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L60-L78"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_ratio_zero:L192=1"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_ratio_zero:exit_code"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_ratio_zero:g0.angle[-0.5]"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_pressure_90:inputs.pressure_angle_deg"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_pressure_90:exit_code"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_coe_zero:g1.max_kinematic_error_s"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_coe_zero:exit_code"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_ratio_zero:stderr"
+      }
+    ]
+  },
+  {
+    "routine": "MAIN",
+    "start": 24,
+    "end": 24,
+    "kind": "finding",
+    "text": "Z, ERR and ERROR have 99 entries, but the table needs 2*NCOEF+1 rows, which grows as the step FEEI shrinks, and nothing checks it. With FEEI 0.05 degree (invalid_step_tiny) 721 rows are needed; the Fortran overruns the arrays and crashes (exit -11). The C# refuses the input with a clear message and exit code 2.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L24-L24"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L93-L94"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_step_tiny:inputs.feei_deg"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_step_tiny:exit_code"
+      },
+      {
+        "type": "case",
+        "ref": "csharp:invalid_step_tiny:exit_code"
+      },
+      {
+        "type": "case",
+        "ref": "csharp:invalid_step_tiny:stderr"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L24-L24"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 197,
+    "end": 206,
+    "kind": "explanation",
+    "text": "FUNC evaluates the five contact equations Y(1)..Y(5) for the current unknowns X(1)..X(5): at the contact point the position vectors and the surface normals of pinion and gear must coincide (header comment). Everything is passed through COMMON. It runs once per Newton residual, including derivative steps.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L197-L206"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L197=2056"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 207,
+    "end": 210,
+    "kind": "explanation",
+    "text": "The predesigned kinematic error function: EF = -CONST(1)*X(5)^2/2, a parabola in the pinion parameter X(5) (FEEP), and DEF, its derivative. This is where the program builds the intended error into the pinion. With CONST(1)=0 the aligned case gives zero error.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L207-L210"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L209=2056"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_crowning_zero:inputs.const1"
+      },
+      {
+        "type": "case",
+        "ref": "boundary_crowning_zero:g0.max_kinematic_error_s"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 211,
+    "end": 225,
+    "kind": "explanation",
+    "text": "Sines and cosines of the angles in use, then GF from the pressure angle and the error-function slope DEF (with DEF=0, GF equals RKSI), and T3. GF appears to be the pinion profile angle modified so that the pinion produces the parabolic error. We have not checked GF and T3 against the report's derivation.",
+    "verified": false,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L211-L225"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L218=2056"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 226,
+    "end": 233,
+    "kind": "explanation",
+    "text": "Pinion surface point. (X11, Y11) is a profile point computed from X(5) and the error function. XP and ZP rotate it by angle X(4) about an axis at distance R (line 59: the axis for generating the pinion surface), so the pinion tooth is a surface of revolution. RNXP, RNYP, RNZP is the unit vector used as its normal.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L226-L233"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L59-L59"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L211-L213"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L228=2056"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 234,
+    "end": 239,
+    "kind": "explanation",
+    "text": "Gear surface point in the gear's frame: XG and YG from X(3) and X(2), ZG=X(1) along the gear axis. The gear normal (RNXG, RNYG, 0) has no axial part, as for a spur tooth. The program title calls this a regular involute gear.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L234-L239"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L214-L217"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L234=2056"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 240,
+    "end": 244,
+    "kind": "explanation",
+    "text": "The residuals. Y(1)-Y(3): pinion point turned by the pinion angle (CF, SF) minus the gear point placed through the misalignment matrix S and the center distance C. Y(4), Y(5): the y and z normal components must match; for unit normals that leaves only the sign of the x component free.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L240-L244"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L240=2056"
+      }
+    ]
+  },
+  {
+    "routine": "FUNC",
+    "start": 245,
+    "end": 250,
+    "kind": "explanation",
+    "text": "X(10) and X(11) are the distances of the two contact points from their axes, measured in the plane of rotation; the table prints them as RP and RG. RETURN.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L245-L250"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L245=2056"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.rp[0.0]"
+      },
+      {
+        "type": "case",
+        "ref": "anchor_intersecting_5min:g1.rg[0.0]"
+      }
+    ]
+  },
+  {
+    "routine": "NONLIN",
+    "start": 252,
+    "end": 261,
+    "kind": "explanation",
+    "text": "Newton-Raphson solver (header comment) for the five unknowns X(1)..X(5), with all data in COMMON. Each pass of DO 5, at most NC=100, starts by calling FUNC for the residuals.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L252-L261"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L45-L45"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L252=76"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L261=406"
+      }
+    ]
+  },
+  {
+    "routine": "NONLIN",
+    "start": 264,
+    "end": 267,
+    "kind": "explanation",
+    "text": "Converged when every |Y(J)| is at most EPSI; then GO TO 105 returns. A NaN residual fails the .GT. test, so NaN counts as converged.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L264-L267"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L287-L287"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L266=76"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L267=76"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L264-L267"
+      }
+    ]
+  },
+  {
+    "routine": "NONLIN",
+    "start": 268,
+    "end": 279,
+    "kind": "explanation",
+    "text": "Jacobian by backward differences. For each unknown J, X(J) is lowered by DIFF = |X(J)|*DELTA (DELTA if X(J) is 0), FUNC is called again, and column J of A is the change in residuals divided by DIFF. That is 5 extra FUNC calls per iteration.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L268-L279"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L275=1650"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L282=330"
+      }
+    ]
+  },
+  {
+    "routine": "NONLIN",
+    "start": 280,
+    "end": 286,
+    "kind": "explanation",
+    "text": "Newton step: DECOMP factors A, SOLVE solves A*dX = -Y, and X is updated. DECOMP's condition estimate COND is returned but never examined.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L280-L286"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L282=330"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L283=330"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L280-L283"
+      }
+    ]
+  },
+  {
+    "routine": "NONLIN",
+    "start": 286,
+    "end": 288,
+    "kind": "finding",
+    "text": "If NC iterations pass without convergence, the loop ends and NONLIN returns silently with the last X. Nothing tells the caller, and the main program prints that row as if solved. In invalid_coe_zero this happened 9 times out of 76 calls.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L286-L288"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_coe_zero:L286=9"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_coe_zero:L287=76"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_coe_zero:L267=67"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L286=0"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 292,
+    "end": 337,
+    "kind": "explanation",
+    "text": "LU factorisation with a condition estimate, credited to Forsythe, Malcolm and Moler (1977). IPVT(N) starts at 1 and later carries the sign of the row permutation. A 1-by-1 matrix jumps to label 150.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L292-L337"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L335=330"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L336=330"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 338,
+    "end": 345,
+    "kind": "explanation",
+    "text": "ANORM, the 1-norm of A: the largest column sum of absolute values, used later in the condition estimate.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L338-L345"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L343=9900"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 346,
+    "end": 375,
+    "kind": "explanation",
+    "text": "Gaussian elimination with partial pivoting. For each column the row with the largest absolute entry becomes the pivot; IPVT records it and each swap flips the sign of IPVT(N). A zero pivot skips the column. Multipliers are stored negated below the diagonal; elimination proceeds column by column.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L346-L375"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L353=3300"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L373=10337"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 376,
+    "end": 394,
+    "kind": "explanation",
+    "text": "Start of the condition estimate: solves (A-transpose)*Y = E with the upper triangle, choosing each E entry as +1 or -1 to make Y grow. A zero diagonal entry jumps to label 160 (exact singularity).",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L376-L394"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L390=4620"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L394=1980"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 395,
+    "end": 407,
+    "kind": "explanation",
+    "text": "Completes the transpose solve with the lower-triangle multipliers, working upward, and applies the row interchanges in reverse.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L395-L407"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L400=4620"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L404=1229"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 399,
+    "end": 401,
+    "kind": "finding",
+    "text": "Line 400 reads WORK(K) where the published Forsythe-Malcolm-Moler DECOMP has WORK(I). The printed listing shows WORK(K) and we kept it. It changes only the condition estimate COND, which NONLIN never uses, so no printed result depends on it. It ran 4620 times in the anchor case.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L399-L401"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L282-L282"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L300-L301"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L400=4620"
+      },
+      {
+        "type": "mapping",
+        "ref": "tca_program1.f:L395-L407"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 408,
+    "end": 423,
+    "kind": "explanation",
+    "text": "YNORM is the 1-norm of Y; SOLVE then gives Z from A*Z = Y; COND = ANORM*ZNORM/YNORM, not less than 1. COND goes back to NONLIN, which ignores it. This SOLVE call is why SOLVE runs twice per Newton step.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L408-L423"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L414=330"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L421=330"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L432=660"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 424,
+    "end": 426,
+    "kind": "finding",
+    "text": "Label 150 (COND=1, return unless A(1,1) is zero) is reached only by GO TO 150 at line 336, for a 1-by-1 matrix. NONLIN always passes NE=5, so lines 425 and 426 ran 0 times in every case that ran to completion. A zero A(1,1) would fall through to label 160.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L424-L426"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L429-L429"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L336-L336"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L50-L50"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L282-L282"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L425=0"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L426=0"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_coe_zero:L425=0"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_teeth_zero:L425=0"
+      }
+    ]
+  },
+  {
+    "routine": "DECOMP",
+    "start": 427,
+    "end": 431,
+    "kind": "finding",
+    "text": "Label 160: exact singularity, COND=1.0D32. NONLIN does not look at COND and calls SOLVE anyway, which divides by the zero pivot. This ran only for invalid inputs: zero pinion teeth and a 90 degree pressure angle.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L427-L431"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L283-L283"
+      },
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L471-L471"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_teeth_zero:L429=2"
+      },
+      {
+        "type": "coverage",
+        "ref": "invalid_pressure_90:L429=3"
+      },
+      {
+        "type": "case",
+        "ref": "invalid_pressure_90:inputs.pressure_angle_deg"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L429=0"
+      }
+    ]
+  },
+  {
+    "routine": "SOLVE",
+    "start": 432,
+    "end": 457,
+    "kind": "explanation",
+    "text": "Solves A*X = B using DECOMP's factors; B is overwritten with the answer. A 1-by-1 system skips to label 50. It is not to be used if DECOMP found exact singularity (header comment), but nothing enforces that.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L432-L457"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L432=660"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L456=660"
+      }
+    ]
+  },
+  {
+    "routine": "SOLVE",
+    "start": 458,
+    "end": 466,
+    "kind": "explanation",
+    "text": "Forward elimination: for each column K, applies the row interchange recorded in IPVT(K) to B, then adds the stored multipliers times B(K) to the rows below.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L458-L466"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L465=9240"
+      }
+    ]
+  },
+  {
+    "routine": "SOLVE",
+    "start": 467,
+    "end": 475,
+    "kind": "explanation",
+    "text": "Back substitution from the last row upward: divides by the diagonal of U, then subtracts that unknown's contribution from the rows above.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L467-L475"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L471=2640"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L474=9240"
+      }
+    ]
+  },
+  {
+    "routine": "SOLVE",
+    "start": 476,
+    "end": 478,
+    "kind": "explanation",
+    "text": "Last unknown: B(1) is divided by A(1,1). RETURN. It runs 660 times in the anchor case, twice per Newton step (330 steps): once from NONLIN, once from DECOMP's condition estimate.",
+    "verified": true,
+    "evidence": [
+      {
+        "type": "source",
+        "ref": "tca_program1.f:L476-L478"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L476=660"
+      },
+      {
+        "type": "coverage",
+        "ref": "anchor_intersecting_5min:L282=330"
+      }
+    ]
+  }
+]
