@@ -1,4 +1,5 @@
 import { useData } from '../lib/DataContext';
+import { secondSentence } from '../lib/format';
 import { explorerHref } from '../lib/router';
 import type { Note } from '../lib/types';
 
@@ -16,7 +17,7 @@ export function AngleCaveat({ compact }: { compact?: boolean }) {
   return (
     <div className="caveat" data-testid="angle-caveat">
       <strong>Label caveat:</strong> the <code>gN.angle[…]</code> keys use the window labels the original program prints.
-      Those labels are only gear angles when the tooth ratio is 2; for other ratios they are mislabelled. See the {link}.
+      {secondSentence(f.text)} See the {link}.
     </div>
   );
 }

@@ -53,7 +53,7 @@ export const fixture: DataBundle = {
     { case_id: 'case_beta', file: 'f.f', complete: true, exit_code: 0, total_source_lines: 19,
       lines: { '3': 1, '4': 1, '5': 0, '6': 0, '7': 3, '8': 1, '10': 1, '11': 0, '12': 1, '15': 2, '16': 2, '17': 0, '18': 2 } },
     { case_id: 'case_gamma', file: 'f.f', complete: false, exit_code: -11, total_source_lines: 19,
-      lines: { '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 0, '10': 0, '11': 0, '12': 0, '15': 0, '16': 0, '17': 0, '18': 0 } },
+      lines: { '3': 0, '4': 0, '5': 0, '6': 0, '7': 5, '8': 0, '10': 0, '11': 7, '12': 0, '15': 0, '16': 0, '17': 0, '18': 0 } },
   ],
   mapping: [
     { fortran: { file: 'src/f.f', start: 3, end: 3 }, csharp: { file: 'cs/A.cs', start: 2, end: 3, member: 'A.Inputs' }, note: 'Inputs become a record.' },
@@ -74,6 +74,8 @@ export const fixture: DataBundle = {
           { name: 'g1.max_kinematic_error_s', fortran: 3.1415926, csharp: 3.1415926, abs_diff: 0, rel_diff: 0, tolerance: { abs: 5e-8, rel: 1e-9 }, pass: true },
           { name: 'g0.angle[-0.5]', fortran: 8.7654321, csharp: 8.7654321, abs_diff: 0, rel_diff: 0, tolerance: { abs: 5e-8, rel: 1e-9 }, pass: true },
         ] },
+      { case_id: 'case_delta', kind: 'normal', pass: true, discrepancy: null,
+        exit: { fortran: { code: 0, class: 'ok' }, csharp: { code: 0, class: 'ok' }, match: true }, outputs: [] },
       { case_id: 'case_beta', kind: 'boundary', pass: true, discrepancy: null,
         exit: { fortran: { code: 0, class: 'ok' }, csharp: { code: 0, class: 'ok' }, match: true },
         outputs: [
@@ -89,6 +91,8 @@ export const fixture: DataBundle = {
       evidence: [{ type: 'source', ref: 'f.f:L3-L6' }, { type: 'coverage', ref: 'case_alpha:L4=1' }] },
     { routine: 'MAIN', start: 4, end: 4, kind: 'finding', text: 'Computed jump has no default branch.', verified: true,
       evidence: [{ type: 'source', ref: 'f.f:L4-L4' }] },
+    { routine: 'MAIN', start: 3, end: 3, kind: 'finding', text: 'The listing hard-codes FIXTURE-VALUE-N. With it the program gives 3.1415926 matching the report, so the example is reproduced.', verified: true,
+      evidence: [{ type: 'source', ref: 'f.f:L3-L3' }, { type: 'case', ref: 'case_alpha:g1.max_kinematic_error_s' }] },
     { routine: 'MAIN', start: 11, end: 11, kind: 'explanation', text: 'Drafted guess about the halving.', verified: false,
       evidence: [{ type: 'source', ref: 'f.f:L11-L11' }] },
     { routine: 'MAIN', start: 7, end: 7, kind: 'finding', text: 'Window labels divide by a constant. They are wrong for other ratios.', verified: true,

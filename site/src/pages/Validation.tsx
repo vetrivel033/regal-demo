@@ -183,7 +183,7 @@ export function Validation() {
                   <td className="mono">{c.case_id}</td>
                   <td><span className="badge kind">{c.kind}</span></td>
                   <td className="mono small">{c.exit.fortran.class} / {c.exit.csharp.class}{c.exit.match ? '' : ' (differ)'}</td>
-                  <td className="num">{c.comparison === 'exit_class_only' ? 'exit class only' : `${passed}/${n}`}</td>
+                  <td className="num">{c.comparison === 'exit_class_only' ? 'exit class only' : n === 0 ? 'no outputs printed' : `${passed}/${n}`}</td>
                   <td className="num">{fmt(maxAbsDiff(c))}</td>
                   <td>{c.pass ? <span className="badge pass">pass</span> : <span className="badge fail">fail</span>}</td>
                   <td>{c.discrepancy ? <span className="badge cat">{c.discrepancy.category}</span> : ''}</td>

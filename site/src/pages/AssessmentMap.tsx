@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useData } from '../lib/DataContext';
 import { href } from '../lib/router';
 
@@ -46,14 +46,14 @@ export function AssessmentMap() {
     },
     {
       deliverable: 'Risk register',
-      demo: <>{findings} findings in the original code (for example unchecked inputs and an array overrun) and the discrepancy register{categories.length ? <> (category used here: {categories.map((c) => <code key={c}>{c}</code>)})</> : null} (<a href={href('/')}>Overview: findings</a>; <a href={href('/validation', { })}>Validation</a>).</>,
+      demo: <>{findings} findings in the original code (for example unchecked inputs and an array overrun) and the discrepancy register{categories.length ? <> (category used here: {categories.map((c, i) => <Fragment key={c}>{i > 0 ? ', ' : ''}<code>{c}</code></Fragment>)})</> : null} (<a href={href('/')}>Overview: findings</a>; <a href={href('/validation', { })}>Validation</a>).</>,
       adds: 'Risks across the programs: behaviour that must be preserved or approved for change, missing requirements, environment differences, and gaps in test coverage.',
     },
   ];
 
   return (
     <div className="page">
-      <h1>How this maps to a paid assessment</h1>
+      <h1>How this maps to the proposed assessment</h1>
       <p className="lede">
         Each step of this demo previews one deliverable of the proposed assessment. The demo covers one small public program; the
         assessment applies the same steps to your programs.

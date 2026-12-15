@@ -67,7 +67,7 @@ export function Overview() {
           </table>
           {anchors.map((c) => explainingFinding(c.id)).filter((x, i, a) => x && a.indexOf(x) === i).map((fx) => fx && (
             <p key={`${fx.start}-${fx.end}`} className="small" style={{ marginTop: 6 }}>
-              Why the computed values differ from the report: <a href={explorerHref(fx.start, fx.routine)}>finding at lines {fx.start}–{fx.end}</a>. {firstSentence(fx.text)}
+              Report values are given to one decimal; the listing reproduces them (<a href={explorerHref(fx.start, fx.routine)}>finding at lines {fx.start}–{fx.end}</a>). {fx.text}
             </p>
           ))}
           <p data-testid="validation-counts" style={{ marginTop: 10 }}>
@@ -76,6 +76,12 @@ export function Overview() {
             <span className="badge fail">{v.environment.counts.failed} failed</span>; {totalOutputs} outputs compared.{' '}
             <a href={href('/validation')}>See validation</a>.
           </p>
+          {v.cases.filter((c) => !c.pass).map((c) => (
+            <p key={c.case_id} className="small" data-testid="failed-case" style={{ marginTop: 4 }}>
+              Failed: <a href={href('/validation', { case: c.case_id })} className="mono">{c.case_id}</a>
+              {c.discrepancy ? <>, category <span className="badge cat">{c.discrepancy.category}</span>. {c.discrepancy.note}</> : null}
+            </p>
+          ))}
         </div>
       </div>
 
@@ -94,7 +100,7 @@ export function Overview() {
         <li><a href={href('/explorer')}>Logic explorer</a>: the Fortran source with jumps drawn as arrows, a flow diagram per routine, the lines each test case executed, and the notes.</li>
         <li><a href={href('/side-by-side')}>Side by side</a>: Fortran and C# linked range by range, with notes on each conversion decision.</li>
         <li><a href={href('/validation')}>Validation</a>: every case, every output, both programs, tolerance and result.</li>
-        <li><a href={href('/assessment')}>Assessment map</a>: how each step here corresponds to a deliverable of a paid assessment.</li>
+        <li><a href={href('/assessment')}>Assessment map</a>: how each step here corresponds to a deliverable of the proposed assessment.</li>
       </ul>
 
       <h2>Source and provenance</h2>

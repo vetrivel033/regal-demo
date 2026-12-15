@@ -33,4 +33,11 @@ describe('Validation', () => {
     expect(screen.getByTestId('angle-caveat')).toHaveTextContent(/label caveat/i);
     expect(screen.getByTestId('angle-caveat').querySelector('a')!.getAttribute('href')).toContain('line=7');
   });
+
+  it('says "no outputs printed" for a case with zero outputs', () => {
+    renderWith(<Validation />, '#/validation');
+    const row = screen.getAllByTestId('case-row').find((r) => r.textContent?.includes('case_delta'))!;
+    expect(row).toHaveTextContent('no outputs printed');
+    expect(row).not.toHaveTextContent('0/0');
+  });
 });

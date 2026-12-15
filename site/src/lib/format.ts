@@ -20,3 +20,11 @@ export function firstSentence(text: string): string {
   const m = text.match(/^(.+?[.!?])(\s|$)/);
   return m ? m[1] : text;
 }
+
+/** The second sentence of a text, or the whole text when there is only one. */
+export function secondSentence(text: string): string {
+  const first = firstSentence(text);
+  const rest = text.slice(first.length).trim();
+  const m = rest.match(/^(.+?[.!?])(\s|$)/);
+  return m ? m[1] : rest || first;
+}
