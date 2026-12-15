@@ -1,0 +1,352 @@
+{
+  "routines": [
+    {
+      "name": "MAIN",
+      "start": 23,
+      "end": 195,
+      "labels": {
+        "5": 102,
+        "10": 110,
+        "20": 118,
+        "35": 129,
+        "30": 142,
+        "40": 153,
+        "45": 154,
+        "50": 156,
+        "60": 164,
+        "55": 165,
+        "65": 172,
+        "70": 174,
+        "75": 176,
+        "85": 184,
+        "80": 188,
+        "25": 190,
+        "15": 191,
+        "90": 193
+      },
+      "edges": [
+        {
+          "from_line": 98,
+          "to_label": 5,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 99,
+          "to_label": 5,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 103,
+          "to_label": 15,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 127,
+          "to_label": 25,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 128,
+          "to_label": 35,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 130,
+          "to_label": 45,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 144,
+          "to_label": 25,
+          "kind": "goto"
+        },
+        {
+          "from_line": 157,
+          "to_label": 55,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 166,
+          "to_label": 65,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 169,
+          "to_label": 75,
+          "kind": "goto"
+        },
+        {
+          "from_line": 175,
+          "to_label": 25,
+          "kind": "goto"
+        },
+        {
+          "from_line": 179,
+          "to_label": 85,
+          "kind": "do_end"
+        }
+      ],
+      "calls": [
+        {
+          "name": "NONLIN",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "name": "FUNC",
+      "start": 197,
+      "end": 250,
+      "labels": {},
+      "edges": [],
+      "calls": []
+    },
+    {
+      "name": "NONLIN",
+      "start": 252,
+      "end": 288,
+      "labels": {
+        "15": 266,
+        "25": 268,
+        "35": 269,
+        "55": 278,
+        "45": 279,
+        "65": 281,
+        "75": 285,
+        "5": 286,
+        "105": 287
+      },
+      "edges": [
+        {
+          "from_line": 260,
+          "to_label": 5,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 264,
+          "to_label": 15,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 265,
+          "to_label": 25,
+          "kind": "goto"
+        },
+        {
+          "from_line": 267,
+          "to_label": 105,
+          "kind": "goto"
+        },
+        {
+          "from_line": 268,
+          "to_label": 35,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 270,
+          "to_label": 45,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 277,
+          "to_label": 55,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 280,
+          "to_label": 65,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 284,
+          "to_label": 75,
+          "kind": "do_end"
+        }
+      ],
+      "calls": [
+        {
+          "name": "FUNC",
+          "line": 261
+        },
+        {
+          "name": "FUNC",
+          "line": 275
+        },
+        {
+          "name": "DECOMP",
+          "line": 282
+        },
+        {
+          "name": "SOLVE",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "name": "DECOMP",
+      "start": 292,
+      "end": 431,
+      "labels": {
+        "10": 343,
+        "20": 345,
+        "30": 354,
+        "40": 365,
+        "50": 373,
+        "60": 374,
+        "70": 375,
+        "80": 390,
+        "90": 391,
+        "100": 394,
+        "110": 400,
+        "120": 407,
+        "130": 411,
+        "140": 418,
+        "150": 425,
+        "160": 429
+      },
+      "edges": [
+        {
+          "from_line": 336,
+          "to_label": 150,
+          "kind": "goto"
+        },
+        {
+          "from_line": 340,
+          "to_label": 20,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 342,
+          "to_label": 10,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 348,
+          "to_label": 70,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 352,
+          "to_label": 30,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 361,
+          "to_label": 70,
+          "kind": "goto"
+        },
+        {
+          "from_line": 364,
+          "to_label": 40,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 367,
+          "to_label": 60,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 371,
+          "to_label": 60,
+          "kind": "goto"
+        },
+        {
+          "from_line": 372,
+          "to_label": 50,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 385,
+          "to_label": 100,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 387,
+          "to_label": 90,
+          "kind": "goto"
+        },
+        {
+          "from_line": 389,
+          "to_label": 80,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 393,
+          "to_label": 160,
+          "kind": "goto"
+        },
+        {
+          "from_line": 395,
+          "to_label": 120,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 399,
+          "to_label": 110,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 403,
+          "to_label": 120,
+          "kind": "goto"
+        },
+        {
+          "from_line": 410,
+          "to_label": 130,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 417,
+          "to_label": 140,
+          "kind": "do_end"
+        }
+      ],
+      "calls": [
+        {
+          "name": "SOLVE",
+          "line": 414
+        }
+      ]
+    },
+    {
+      "name": "SOLVE",
+      "start": 432,
+      "end": 478,
+      "labels": {
+        "10": 465,
+        "20": 466,
+        "30": 474,
+        "40": 475,
+        "50": 476
+      },
+      "edges": [
+        {
+          "from_line": 456,
+          "to_label": 50,
+          "kind": "goto"
+        },
+        {
+          "from_line": 458,
+          "to_label": 20,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 464,
+          "to_label": 10,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 468,
+          "to_label": 40,
+          "kind": "do_end"
+        },
+        {
+          "from_line": 473,
+          "to_label": 30,
+          "kind": "do_end"
+        }
+      ],
+      "calls": []
+    }
+  ]
+}

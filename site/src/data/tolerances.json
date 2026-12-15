@@ -1,0 +1,54 @@
+{
+  "*.misalignment_arcmin": {
+    "abs": 0.05, "rel": 1e-9,
+    "reason": "Echoed input angle, printed with FORMAT F5.1 (one decimal, arc-minutes). Half a unit of the last printed digit is 0.05 arcmin; any difference above that means a different angle was run."
+  },
+  "*.max_kinematic_error_s": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Maximum kinematic error in arc-seconds, printed with F15.7 (7 decimals). 5e-8 s is half a unit of the last printed digit, far below any engineering significance for gear transmission error."
+  },
+  "*.range_lo_deg": {
+    "abs": 0.005, "rel": 1e-9,
+    "reason": "Working-range limit in degrees, printed with F7.2 (2 decimals) on a half-degree search grid. 0.005 deg is half a unit of the last printed digit."
+  },
+  "*.range_hi_deg": {
+    "abs": 0.005, "rel": 1e-9,
+    "reason": "Working-range limit in degrees, printed with F7.2 (2 decimals) on a half-degree search grid. 0.005 deg is half a unit of the last printed digit."
+  },
+  "*.working_range_found": {
+    "exact": true,
+    "reason": "Flag derived from whether a working range was printed (1.0) or the meshing was reported discontinuous (0.0). A discrete outcome, not a measurement: either both programs agree or they do not."
+  },
+  "*.unparsed_rows": {
+    "exact": true,
+    "reason": "Count of report lines the output parser could not read. Must be 0; a non-zero value on either side also fails the output, because it means data was not compared."
+  },
+  "*.duplicate_keys": {
+    "exact": true,
+    "reason": "Count of table rows whose key repeated and overwrote an earlier value. Must be 0; non-zero on either side fails the output."
+  },
+  "*.ke[*]": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Kinematic error in arc-seconds per pinion angle, printed with F15.7 (7 decimals); half a unit of the last printed digit is 5e-8 s."
+  },
+  "*.fee2[*]": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Gear rotation angle in degrees, printed with F15.7 (7 decimals); half a unit of the last printed digit is 5e-8 deg (about 0.0002 arc-seconds)."
+  },
+  "*.rp[*]": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Contact-point radius on the pinion in the program's length units, printed with F15.7 (7 decimals); half a unit of the last printed digit."
+  },
+  "*.rg[*]": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Contact-point radius on the gear in the program's length units, printed with F15.7 (7 decimals); half a unit of the last printed digit."
+  },
+  "*.angle[*]": {
+    "abs": 5e-8, "rel": 1e-9,
+    "reason": "Working-range search value, printed with F15.7 (7 decimals); half a unit of the last printed digit is 5e-8."
+  },
+  "*": {
+    "exact": true,
+    "reason": "Catch-all: any output key not covered above (for example a generic NAME = value line) must match exactly. Added so an unknown key can never pass on an undeclared tolerance."
+  }
+}

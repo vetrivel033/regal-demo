@@ -1,0 +1,19 @@
+{
+  "id": "invalid_step_tiny",
+  "kind": "invalid",
+  "comparison": "exit_class_only",
+  "inputs": {
+    "pn": 10.0,
+    "n1": 20,
+    "rmpg": 2.0,
+    "pressure_angle_deg": 20.0,
+    "coe": 1.01,
+    "r": 350.0,
+    "const1": 0.0007859503362,
+    "nmis": 2,
+    "ng": 2,
+    "gammai_min": 5.0,
+    "feei_deg": 0.05
+  },
+  "source_note": "FEEI=0.05 degree: table needs more than the 99 declared elements; array overrun"
+}

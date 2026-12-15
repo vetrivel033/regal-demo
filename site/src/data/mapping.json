@@ -1,0 +1,1040 @@
+[
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 23,
+      "end": 23
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 26,
+      "end": 26,
+      "member": "KinematicErrorCalculator.Calculate"
+    },
+    "note": "Main program entry. IMPLICIT REAL*8 (A-H,O-Z) -> every real variable is a C# double; the default-REAL (single precision) spots are reproduced explicitly where they occur (lines 88, 93, 96, 104, 131, 158)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 24,
+      "end": 24
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 20,
+      "end": 35,
+      "member": "KinematicErrorCalculator.LegacyTableCapacity"
+    },
+    "note": "DIMENSION Z(99),ERR(99),ERROR(99): the C# arrays are sized from the inputs, and the original limit of 99 is kept as an explicit check before any calculation."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 24,
+      "end": 24
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/TableCapacityExceededException.cs",
+      "start": 8,
+      "end": 23,
+      "member": "TableCapacityExceededException"
+    },
+    "note": "The Fortran never checks the 99-element limit and overruns its arrays (invalid_step_tiny segfaults). The C# refuses such inputs with this exception; the runner exits with code 2."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 25,
+      "end": 26
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactUnknowns.cs",
+      "start": 7,
+      "end": 25,
+      "member": "ContactUnknowns"
+    },
+    "note": "COMMON /BLOCA1/ is replaced: X(1..5) become a solver vector indexed by these named constants; Y, A, Y1, IPVT, WORK become locals of NewtonSolver and LuDecomposition; EPSI, DELTA, NC are NewtonSolver settings; X(7..9) become locals and result fields; X(10), X(11) become ContactEquations.PinionContactRadius/GearContactRadius."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 27,
+      "end": 28
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/GearGeometry.cs",
+      "start": 7,
+      "end": 51,
+      "member": "GearGeometry"
+    },
+    "note": "COMMON /BLOCA2/ is replaced: the fixed values become this immutable GearGeometry; S, SF, CF (which change during the run) become explicit state of ContactEquations; XP..YG are locals of FUNC; ALPHA, RL, SA, CA, SAK, CAK, A1 and CONST(2..9) are never used and are dropped."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 34,
+      "end": 37
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 28,
+      "end": 29,
+      "member": "KinematicErrorCalculator.Calculate"
+    },
+    "note": "IN, LP (unit numbers) and NDBUG (debug switch) have no calculation role. Output to unit LP=6 is Console.Out in Legacy.Runner; NDBUG is never read in the listing."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 45,
+      "end": 47
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 27,
+      "end": 27,
+      "member": "NewtonSolver.NewtonSolver"
+    },
+    "note": "NC=100, DELTA=1.D-3, EPSI=1.D-12 become constructor defaults."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 49,
+      "end": 50
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactUnknowns.cs",
+      "start": 25,
+      "end": 25,
+      "member": "ContactUnknowns.Count"
+    },
+    "note": "NE=5 is the size of the contact system. NDIM=10 (declared leading dimension of A) is not needed: C# arrays carry their own size."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 51,
+      "end": 51
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/Angles.cs",
+      "start": 7,
+      "end": 7,
+      "member": "Angles.DegreesToRadians"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 60,
+      "end": 78
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/GearPairInputs.cs",
+      "start": 38,
+      "end": 49,
+      "member": "GearPairInputs.ListingDefaults"
+    },
+    "note": "Hard-coded input assignments become one immutable input record; the listing values are kept as ListingDefaults and each case file overrides them (Legacy.Runner/CaseFile.cs). RKSI and FEEI are stored in degrees and multiplied by DR where the Fortran does (GearGeometry, TableLayout). HDC (line 64) is never read and is not converted."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 88,
+      "end": 92
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/GearGeometry.cs",
+      "start": 16,
+      "end": 23,
+      "member": "GearGeometry.GearGeometry"
+    },
+    "note": "Precision: line 88 is RP=FLOAT(N1)/2./PN. FLOAT() and the literal '2.' are default REAL (REAL*4), so FLOAT(N1)/2. is a single-precision division, widened before /PN (gfortran tree: (real(kind=8)) ((real(kind=4)) n1 / 2.0e+0) / pn). C#: float halfTeeth = (float)n1 / 2f; then / pn. Exact for any even N1 below 2^24."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 93,
+      "end": 96
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 55,
+      "end": 60,
+      "member": "KinematicErrorCalculator.TableLayout.For"
+    },
+    "note": "Precision: FLOAT() returns default REAL (REAL*4) even under IMPLICIT REAL*8; gfortran widens it to REAL*8 afterwards (checked with -fdump-tree-original). Reproduced with FortranArithmetic.Float, i.e. (double)(float)n. Exact for integers up to 2^24, so no numeric effect for these inputs. NCOEF=... assigns REAL*8 to INTEGER: FortranArithmetic.ToInteger truncates toward zero and returns -2147483648 for NaN/out-of-range like gfortran's cvttsd2si (zero step or zero teeth give +Inf). N and NT use unchecked (wrapping) integer arithmetic as the Fortran does. 0.3D0 is a REAL*8 literal."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 98,
+      "end": 102
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/MisalignmentMatrix.cs",
+      "start": 16,
+      "end": 16,
+      "member": "MisalignmentMatrix.Create"
+    },
+    "note": "Nested DO 5 loops that build the identity become an array initialiser."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 103,
+      "end": 107
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 38,
+      "end": 44,
+      "member": "KinematicErrorCalculator.Calculate"
+    },
+    "note": "DO 15 LL=1,NG -> for loop. Precision (line 104): FLOAT() returns default REAL (REAL*4) even under IMPLICIT REAL*8; gfortran widens it to REAL*8 afterwards (checked with -fdump-tree-original). Reproduced with FortranArithmetic.Float, i.e. (double)(float)n. Exact for integers up to 2^24, so no numeric effect for these inputs."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 108,
+      "end": 108
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/MisalignmentMatrix.cs",
+      "start": 17,
+      "end": 17,
+      "member": "MisalignmentMatrix.Create"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 109,
+      "end": 111
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 32,
+      "end": 37,
+      "member": "FortranReport.BlockHeader"
+    },
+    "note": "WRITE (LP,10) and FORMAT 10 -> report text. 1H1 is printed literally as '1' by gfortran; '/' ends a line; F4.2 and F5.1 via FortranFormat.F."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 112,
+      "end": 115
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/MisalignmentMatrix.cs",
+      "start": 19,
+      "end": 22,
+      "member": "MisalignmentMatrix.Create"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 116,
+      "end": 116
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/MisalignmentMatrix.cs",
+      "start": 24,
+      "end": 24,
+      "member": "MisalignmentMatrix.Create"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 117,
+      "end": 119
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 32,
+      "end": 37,
+      "member": "FortranReport.BlockHeader"
+    },
+    "note": "WRITE (LP,20) and FORMAT 20: same method, header text chosen by CrossedAxes."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 120,
+      "end": 124
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/MisalignmentMatrix.cs",
+      "start": 26,
+      "end": 31,
+      "member": "MisalignmentMatrix.Create"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 127,
+      "end": 127
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 74,
+      "end": 84,
+      "member": "KinematicErrorCalculator.SimulateMisalignment"
+    },
+    "note": "DO 25 L=1,2 is a two-pass loop whose first pass only solves one contact (zero pinion rotation) and then jumps to the end with GO TO 25. It becomes two explicit steps: SolveReferenceContact, then the table loop. The N<1 branch reproduces what the Fortran does when the table is empty."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 128,
+      "end": 129
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 117,
+      "end": 117,
+      "member": "KinematicErrorCalculator.ResetUnknowns"
+    },
+    "note": "DO 35 I=1,4: X(I)=0 -> Array.Clear of the first four unknowns."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 130,
+      "end": 132
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 91,
+      "end": 93,
+      "member": "KinematicErrorCalculator.SimulateMisalignment"
+    },
+    "note": "DO 45 -> for loop. Precision (line 131): FLOAT() returns default REAL (REAL*4) even under IMPLICIT REAL*8; gfortran widens it to REAL*8 afterwards (checked with -fdump-tree-original). Reproduced with FortranArithmetic.Float, i.e. (double)(float)n. Exact for integers up to 2^24, so no numeric effect for these inputs. Line 132 (X(7)=0 when L=1) is the pinionAngle: 0.0 argument in SolveReferenceContact."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 133,
+      "end": 137
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 125,
+      "end": 129,
+      "member": "KinematicErrorCalculator.SolveContact"
+    },
+    "note": "SF/CF are passed to the contact equations with SetPinionRotation instead of through COMMON. CALL NONLIN -> NewtonSolver.Solve; its outcome is ignored, as in the Fortran."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 138,
+      "end": 140
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 109,
+      "end": 113,
+      "member": "KinematicErrorCalculator.SolveReferenceContact"
+    },
+    "note": "IF (L.EQ.1) ... XIN=X(8) -> the reference solve returns XIN."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 141,
+      "end": 143
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 43,
+      "end": 44,
+      "member": "FortranReport.MeshTable"
+    },
+    "note": "WRITE (LP,30) and FORMAT 30 (column headings)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 144,
+      "end": 145
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 113,
+      "end": 113,
+      "member": "KinematicErrorCalculator.SolveReferenceContact"
+    },
+    "note": "GO TO 25 (leave the first pass) -> return from SolveReferenceContact."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 146,
+      "end": 151
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 95,
+      "end": 100,
+      "member": "KinematicErrorCalculator.SimulateMisalignment"
+    },
+    "note": "X(7), X(8), X(9) (overwritten in COMMON) become named locals; Z and ERR become per-block arrays."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 152,
+      "end": 153
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 45,
+      "end": 53,
+      "member": "FortranReport.MeshTable"
+    },
+    "note": "WRITE (LP,40) (X(J),J=7,11) / FORMAT 40 (1X,5F15.7,...) -> one report line per MeshTableRow. The calculator records the row (rows.Add) instead of printing."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 154,
+      "end": 154
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 101,
+      "end": 101,
+      "member": "KinematicErrorCalculator.SimulateMisalignment"
+    },
+    "note": "45 CONTINUE: end of the table loop."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 155,
+      "end": 156
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 60,
+      "end": 60,
+      "member": "FortranReport.RangeSection"
+    },
+    "note": "WRITE (LP,50) / FORMAT 50."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 157,
+      "end": 162
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 143,
+      "end": 149,
+      "member": "KinematicErrorCalculator.SearchWorkingRange"
+    },
+    "note": "DO 55 -> for loop. Precision (line 158): FLOAT() returns default REAL (REAL*4) even under IMPLICIT REAL*8; gfortran widens it to REAL*8 afterwards (checked with -fdump-tree-original). Reproduced with FortranArithmetic.Float, i.e. (double)(float)n. Exact for integers up to 2^24, so no numeric effect for these inputs."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 163,
+      "end": 164
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 61,
+      "end": 63,
+      "member": "FortranReport.RangeSection"
+    },
+    "note": "WRITE (LP,60) / FORMAT 60. Output stops at the second F15.7 because only three values are written."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 165,
+      "end": 165
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 150,
+      "end": 150,
+      "member": "KinematicErrorCalculator.SearchWorkingRange"
+    },
+    "note": "55 CONTINUE."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 166,
+      "end": 172
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 172,
+      "end": 180,
+      "member": "KinematicErrorCalculator.FindSignChange"
+    },
+    "note": "DO 65 with 'GOTO 75' out of the loop -> a search function that returns the index (or null). ATEMP1/ATEMP2 become previous/current."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 173,
+      "end": 174
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 71,
+      "end": 73,
+      "member": "FortranReport.RangeSection"
+    },
+    "note": "WRITE (LP,70) / FORMAT 70: printed when WorkingRange is null."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 175,
+      "end": 175
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 154,
+      "end": 155,
+      "member": "KinematicErrorCalculator.SearchWorkingRange"
+    },
+    "note": "GOTO 25 (skip the range evaluation) -> early return with no working range."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 176,
+      "end": 176
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 178,
+      "end": 178,
+      "member": "KinematicErrorCalculator.FindSignChange"
+    },
+    "note": "Label 75 (target of GOTO 75): pick the start nearer to the crossing."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 177,
+      "end": 186
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 157,
+      "end": 164,
+      "member": "KinematicErrorCalculator.SearchWorkingRange"
+    },
+    "note": "DO 85 -> for loop; ET=EMAX-EMIN and Z(I), Z(KK) go into the WorkingRange record."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 187,
+      "end": 189
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 65,
+      "end": 69,
+      "member": "FortranReport.RangeSection"
+    },
+    "note": "WRITE (LP,80) / FORMAT 80."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 190,
+      "end": 191
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/KinematicErrorCalculator.cs",
+      "start": 45,
+      "end": 47,
+      "member": "KinematicErrorCalculator.Calculate"
+    },
+    "note": "25 CONTINUE / 15 CONTINUE: loop ends; the blocks are returned as data."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 192,
+      "end": 193
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/FortranReport.cs",
+      "start": 27,
+      "end": 27,
+      "member": "FortranReport.Render"
+    },
+    "note": "WRITE (LP,90) / FORMAT 90 (1H1)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 194,
+      "end": 195
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Runner/Program.cs",
+      "start": 36,
+      "end": 37,
+      "member": "Program"
+    },
+    "note": "STOP / END -> exit code 0 after the report is written."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 197,
+      "end": 206
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 14,
+      "end": 41,
+      "member": "ContactEquations"
+    },
+    "note": "SUBROUTINE FUNC with COMMON inputs -> a class implementing INonlinearSystem: geometry via the constructor, S via SetMisalignment, SF/CF via SetPinionRotation, X(1..5) and Y(1..5) as arguments."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 209,
+      "end": 210
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 53,
+      "end": 54,
+      "member": "ContactEquations.Evaluate"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 211,
+      "end": 225
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 56,
+      "end": 69,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "Same operations in the same order (left-to-right), so results are bit-identical; checked by ContactEquationsTests against the original subroutine."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 226,
+      "end": 233
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 72,
+      "end": 79,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "RNXP.. renamed nxp.."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 234,
+      "end": 239
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 82,
+      "end": 86,
+      "member": "ContactEquations.Evaluate"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 240,
+      "end": 244
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 90,
+      "end": 94,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "S(I,J) (column-major, 1-based) -> s[i-1, j-1]."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 245,
+      "end": 246
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 96,
+      "end": 97,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "X(10), X(11) written on every call -> properties updated on every Evaluate."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 247,
+      "end": 248
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 96,
+      "end": 97,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "Commented-out debug WRITE in the listing; nothing to convert."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 249,
+      "end": 250
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/ContactEquations.cs",
+      "start": 97,
+      "end": 97,
+      "member": "ContactEquations.Evaluate"
+    },
+    "note": "RETURN / END."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 252,
+      "end": 258
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 35,
+      "end": 40,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "SUBROUTINE NONLIN with COMMON /BLOCA1/ -> Solve(system, unknowns) with local work arrays. The solver is generic (INonlinearSystem) instead of calling FUNC by name."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 260,
+      "end": 261
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 42,
+      "end": 44,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "DO 5 I=1,NC -> for loop."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 264,
+      "end": 267
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 45,
+      "end": 46,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "DO 15 with 'GO TO 25' (not converged) and 'GO TO 105' (converged) -> one All() test and a return. Written as !(|y| > EPSI) so a NaN residual counts as converged, exactly as .GT. does in the Fortran."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 268,
+      "end": 269
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 55,
+      "end": 56,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "DO 35 Y1(J)=Y(J): no copy needed; the base residuals stay in their own array and perturbed evaluations go to a second array."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 270,
+      "end": 279
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 48,
+      "end": 56,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "Backward finite-difference Jacobian, step |x|*DELTA (DELTA when x is exactly 0)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 280,
+      "end": 283
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 59,
+      "end": 59,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "DO 65 Y=-Y1, CALL DECOMP, CALL SOLVE -> Decompose(jacobian).Solve(-residuals). COND is computed and ignored, as in the Fortran."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 284,
+      "end": 286
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 60,
+      "end": 61,
+      "member": "NewtonSolver.Solve"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 287,
+      "end": 288
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/NewtonSolver.cs",
+      "start": 63,
+      "end": 63,
+      "member": "NewtonSolver.Solve"
+    },
+    "note": "Label 105 RETURN. Running out of iterations returns silently in the Fortran; the C# also returns normally but reports Converged=false (the calculator ignores it, as the Fortran does)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 292,
+      "end": 295
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 40,
+      "end": 44,
+      "member": "LuDecomposition.Decompose"
+    },
+    "note": "In-place DECOMP(NDIM,N,A,COND,IPVT,WORK) -> Decompose(matrix) on a copy, returning factors, pivots (0-based), permutation sign (IPVT(N)) and COND."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 335,
+      "end": 337
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 45,
+      "end": 48,
+      "member": "LuDecomposition.Decompose"
+    },
+    "note": "IPVT(N)=1; IF (N.EQ.1) GO TO 150 -> an early return for the 1-by-1 case (lines 425-430)."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 339,
+      "end": 345
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 51,
+      "end": 58,
+      "member": "LuDecomposition.Decompose"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 348,
+      "end": 375
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 62,
+      "end": 88,
+      "member": "LuDecomposition.Decompose"
+    },
+    "note": "'GO TO 70' (zero pivot) and 'GO TO 60' (zero entry) jump to the loop ends -> continue."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 385,
+      "end": 394
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 105,
+      "end": 113,
+      "member": "LuDecomposition.EstimateCondition"
+    },
+    "note": "'GO TO 90' skips an empty inner loop when K=1 -> the C# loop simply has no iterations. 'GO TO 160' (exact singularity) -> return 1.0E32."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 395,
+      "end": 407
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 116,
+      "end": 126,
+      "member": "LuDecomposition.EstimateCondition"
+    },
+    "note": "LEGACY DEFECT kept: line 400 reads WORK(K), a constant in I, where the analogous loop at line 390 uses WORK(I); it appears to be a misprint. It only changes COND, which NONLIN never uses, so outputs are unaffected. 'GO TO 120' (no swap) -> if."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 409,
+      "end": 418
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 129,
+      "end": 138,
+      "member": "LuDecomposition.EstimateCondition"
+    },
+    "note": "CALL SOLVE on WORK -> SolveInPlace."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 421,
+      "end": 423
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 140,
+      "end": 141,
+      "member": "LuDecomposition.EstimateCondition"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 425,
+      "end": 426
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 47,
+      "end": 48,
+      "member": "LuDecomposition.Decompose"
+    },
+    "note": "Label 150 (1-by-1 case) reached by GO TO from line 336."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 429,
+      "end": 431
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 112,
+      "end": 112,
+      "member": "LuDecomposition.EstimateCondition"
+    },
+    "note": "Label 160: COND=1.0D32 (exact singularity) -> ExactlySingular constant."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 432,
+      "end": 435
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 145,
+      "end": 152,
+      "member": "LuDecomposition.Solve"
+    },
+    "note": "SOLVE(NDIM,N,A,B,IPVT) overwrites B -> Solve returns a new vector; the shared in-place routine is also used by the condition estimate."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 456,
+      "end": 457
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 154,
+      "end": 154,
+      "member": "LuDecomposition.SolveInPlace"
+    },
+    "note": "'IF (N.EQ.1) GO TO 50' -> unnecessary: both loops have no iterations when n = 1."
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 458,
+      "end": 466
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 156,
+      "end": 164,
+      "member": "LuDecomposition.SolveInPlace"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 468,
+      "end": 475
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 167,
+      "end": 173,
+      "member": "LuDecomposition.SolveInPlace"
+    }
+  },
+  {
+    "fortran": {
+      "file": "source/original/tca_program1.f",
+      "start": 476,
+      "end": 478
+    },
+    "csharp": {
+      "file": "dotnet/Legacy.Calc/LuDecomposition.cs",
+      "start": 175,
+      "end": 175,
+      "member": "LuDecomposition.SolveInPlace"
+    },
+    "note": "Label 50 / RETURN / END."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "id": "boundary_nmis_3",
+  "kind": "boundary",
+  "inputs": {
+    "pn": 10.0,
+    "n1": 20,
+    "rmpg": 2.0,
+    "pressure_angle_deg": 20.0,
+    "coe": 1.01,
+    "r": 350.0,
+    "const1": 0.0007859503362,
+    "nmis": 3,
+    "ng": 2,
+    "gammai_min": 5.0,
+    "feei_deg": 1.0
+  },
+  "source_note": "NMIS=3 is not a documented ID (1 or 2); program treats it as intersecting axes"
+}

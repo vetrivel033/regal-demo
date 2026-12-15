@@ -1,0 +1,22 @@
+{
+  "case_id": "invalid_no_angles",
+  "compiler": ".NET SDK 8.0.134; runtime: .NET 8.0.34; configuration: Release",
+  "exit_code": 0,
+  "inputs": {
+    "coe": 1.01,
+    "const1": 0.0007859503362,
+    "feei_deg": 1.0,
+    "gammai_min": 5.0,
+    "n1": 20,
+    "ng": 0,
+    "nmis": 2,
+    "pn": 10.0,
+    "pressure_angle_deg": 20.0,
+    "r": 350.0,
+    "rmpg": 2.0
+  },
+  "outputs": {},
+  "stderr": "",
+  "stdout": "1\n",
+  "substitutions": []
+}
