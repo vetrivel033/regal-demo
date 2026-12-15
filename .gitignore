@@ -1,10 +1,4 @@
-.superpowers/
 build/
-node_modules/
-dist/
-bin/
-obj/
 *.gcda
 *.gcno
 *.gcov
-__pycache__/
