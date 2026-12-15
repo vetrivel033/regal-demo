@@ -1,0 +1,12 @@
+C COMMENT LINE WITH GO TO 99 MUST BE IGNORED
+* STAR COMMENT GO TO 98
+      PROGRAM CONT
+      X = 1.0 +
+     &    2.0
+      IF (X .GT.
+     &    0.0) GO TO 40
+   40 CONTINUE
+      END
+      SUBROUTINE SECOND
+      RETURN
+      END

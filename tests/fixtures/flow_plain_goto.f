@@ -1,0 +1,10 @@
+C PLAIN GO TO, GOTO SPELLING, LOGICAL-IF GO TO, CALL
+      SUBROUTINE PLAIN(X)
+      X = 1.0
+      GO TO 20
+   10 X = 2.0
+      GOTO 30
+   20 IF (X .GT. 0.0) GO TO 10
+   30 CALL OTHER(X)
+      RETURN
+      END

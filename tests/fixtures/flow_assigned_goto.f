@@ -1,0 +1,7 @@
+      SUBROUTINE AGT
+      ASSIGN 10 TO K
+      GO TO K, (10,20)
+   10 CONTINUE
+   20 CONTINUE
+      RETURN
+      END

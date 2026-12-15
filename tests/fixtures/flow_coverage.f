@@ -1,0 +1,8 @@
+C COVERAGE FIXTURE: LINE 6 NEVER RUNS
+      PROGRAM COV
+      INTEGER I
+      I = 1
+      IF (I .EQ. 1) GO TO 10
+      I = 99
+   10 CONTINUE
+      END
