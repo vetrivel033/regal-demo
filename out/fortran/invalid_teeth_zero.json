@@ -1,0 +1,41 @@
+{
+  "case_id": "invalid_teeth_zero",
+  "compiler": "gfortran: GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; flags: -std=legacy -O0",
+  "exit_code": 0,
+  "inputs": {
+    "coe": 1.01,
+    "const1": 0.0007859503362,
+    "feei_deg": 1.0,
+    "gammai_min": 5.0,
+    "n1": 0,
+    "ng": 2,
+    "nmis": 2,
+    "pn": 10.0,
+    "pressure_angle_deg": 20.0,
+    "r": 350.0,
+    "rmpg": 2.0
+  },
+  "outputs": {
+    "g0.fee2[0.0]": 0.0,
+    "g0.ke[0.0]": 0.0,
+    "g0.misalignment_arcmin": 0.0,
+    "g0.rg[0.0]": 0.0,
+    "g0.rp[0.0]": 0.0,
+    "g0.working_range_found": 0.0,
+    "g1.fee2[0.0]": "NaN",
+    "g1.ke[0.0]": "NaN",
+    "g1.misalignment_arcmin": 5.0,
+    "g1.rg[0.0]": "NaN",
+    "g1.rp[0.0]": "NaN",
+    "g1.working_range_found": 0.0
+  },
+  "stderr": "Note: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG IEEE_DIVIDE_BY_ZERO\n",
+  "stdout": "1\n\n\n C=1.01*(RP+RG);             INTERSECTING ANGLE=  0.0 (M)\n\n\n\n\n        FEE1(D)        FEE2(D)        K-ERROR(S)     RP             RG\n\n       0.0000000      0.0000000      0.0000000      0.0000000      0.0000000\n\n\n FIND THE WORKING RANGE FOR ONE TOOTH:\n\n\n\n MESHING IS DISCONTINOUS\n1\n\n\n C=1.01*(RP+RG);             INTERSECTING ANGLE=  5.0 (M)\n\n\n\n\n        FEE1(D)        FEE2(D)        K-ERROR(S)     RP             RG\n\n       0.0000000            NaN            NaN            NaN            NaN\n\n\n FIND THE WORKING RANGE FOR ONE TOOTH:\n\n\n\n MESHING IS DISCONTINOUS\n1\n",
+  "substitutions": [
+    {
+      "line": 61,
+      "original": "      N1=20",
+      "replaced": "      N1=0"
+    }
+  ]
+}

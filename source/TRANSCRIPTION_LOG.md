@@ -1,6 +1,6 @@
 # Transcription log
 
-Source: NASA CR-4135, Program I, printed pp. 64-73 (PDF pages 74-82), file `source/original/tca_program1.f`.
+Source: NASA CR-4135, Program I, printed pp. 65-73 (PDF pages 74-82), file `source/original/tca_program1.f`.
 
 Method: the PDF's embedded OCR text layer was too damaged to use (e.g. `RKSIP20.DO*DR`, `"` for `*`, `O` for `0`, lost lines on printed p. 67). The code was typed by hand from the page images. Every statement was read from the scan; OCR text was used only to cross-check.
 

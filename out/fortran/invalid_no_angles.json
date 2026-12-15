@@ -1,0 +1,28 @@
+{
+  "case_id": "invalid_no_angles",
+  "compiler": "gfortran: GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; flags: -std=legacy -O0",
+  "exit_code": 0,
+  "inputs": {
+    "coe": 1.01,
+    "const1": 0.0007859503362,
+    "feei_deg": 1.0,
+    "gammai_min": 5.0,
+    "n1": 20,
+    "ng": 0,
+    "nmis": 2,
+    "pn": 10.0,
+    "pressure_angle_deg": 20.0,
+    "r": 350.0,
+    "rmpg": 2.0
+  },
+  "outputs": {},
+  "stderr": "",
+  "stdout": "1\n",
+  "substitutions": [
+    {
+      "line": 75,
+      "original": "      NG=2",
+      "replaced": "      NG=0"
+    }
+  ]
+}

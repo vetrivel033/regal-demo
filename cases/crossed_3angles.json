@@ -1,0 +1,18 @@
+{
+  "id": "crossed_3angles",
+  "kind": "normal",
+  "inputs": {
+    "pn": 10.0,
+    "n1": 20,
+    "rmpg": 2.0,
+    "pressure_angle_deg": 20.0,
+    "coe": 1.01,
+    "r": 350.0,
+    "const1": 0.0007859503362,
+    "nmis": 1,
+    "ng": 3,
+    "gammai_min": 5.0,
+    "feei_deg": 1.0
+  },
+  "source_note": "Variation of the listing's own values: crossed axes, three misalignment angles (0, 5, 10 arc min)"
+}

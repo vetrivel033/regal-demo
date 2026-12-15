@@ -9,7 +9,7 @@ Program I ("Kinematic error of a regular involute gear meshing with a pinion cro
 - Authors: Faydor L. Litvin and Jiao Zhang, University of Illinois at Chicago Circle
 - Year: 1988 (NASA Scientific and Technical Information Division). Prepared for Propulsion Directorate USAARTA-AVSCOM and NASA Lewis Research Center under Grant NAG3-655.
 - NTRS record: https://ntrs.nasa.gov/citations/19880013832 (NTRS ID 19880013832). PDF: https://ntrs.nasa.gov/api/citations/19880013832/downloads/19880013832.pdf (134 pages)
-- Listing location: Appendix, "Flowcharts and Program", Program I, printed pp. 64-73.
+- Listing location: Appendix, "Flowcharts and Program", Program I, printed pp. 65-73.
 - Distribution statement on the report documentation page: "Unclassified - Unlimited", Subject Category 37. It is a US government-funded report distributed without restriction by NASA.
 
 ## Third-party code inside it

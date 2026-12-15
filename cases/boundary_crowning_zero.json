@@ -1,0 +1,18 @@
+{
+  "id": "boundary_crowning_zero",
+  "kind": "boundary",
+  "inputs": {
+    "pn": 10.0,
+    "n1": 20,
+    "rmpg": 2.0,
+    "pressure_angle_deg": 20.0,
+    "coe": 1.01,
+    "r": 350.0,
+    "const1": 0.0,
+    "nmis": 2,
+    "ng": 2,
+    "gammai_min": 5.0,
+    "feei_deg": 1.0
+  },
+  "source_note": "CONST(1)=0 (no crowning): zero error at zero misalignment, no range at 5 arc min"
+}
