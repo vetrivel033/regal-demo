@@ -28,3 +28,15 @@ Line numbers equal `source/original/tca_program1.f` (substitution keeps the line
 
 ## Flow graph (`pipeline/flow.py`)
 `python3 -m pipeline.flow [file.f]` writes `out/flow.json`: `{"routines": [{"name", "start", "end", "labels": {label: line}, "edges": [{"from_line", "to_label", "kind"}], "calls": [{"name", "line"}]}]}`. Kinds: `goto`, `computed_goto`, `arith_if`, `do_end`, `assigned_goto` (one edge per target; shared DO labels give one `do_end` edge per DO). Unlabelled main program is named `MAIN`.
+
+## C# conversion (`dotnet/`, `pipeline/run_csharp.py`)
+`dotnet/Legacy.sln`: `Legacy.Calc` (calculation only), `Legacy.Runner` (console: reads a case file, prints the report), `Legacy.Calc.Tests` (xUnit). Tests: `cd dotnet && dotnet test`.
+
+`python3 -m pipeline.run_csharp [case.json ...]` builds the runner (Release), runs `dotnet Legacy.Runner.dll <case.json>` and parses its stdout with the **same** `parse_output` as the Fortran, writing `out/csharp/<case_id>.json` in the shape of `out/fortran` (`compiler` = .NET SDK and runtime; `substitutions` always `[]`). The runner prints the Fortran's report character for character, including gfortran's F-editing (ties to even, `-0.00`, `NaN`, `Inf`, `*****`). Exit codes: 0 report printed; 1 bad case file; 2 inputs need more than the program's 99-element arrays (the Fortran overruns them; `invalid_step_tiny`), message on stderr, nothing on stdout.
+
+Reference data for the C# tests:
+- `python3 -m pipeline.routine_reference` → `out/routine_reference.json`: the original FUNC, NONLIN, DECOMP and SOLVE (copied verbatim from line 196 on) linked to a small driver, results printed as hex bit patterns, for bit-exact routine tests.
+- `python3 -m pipeline.fedit_reference` → `dotnet/Legacy.Calc.Tests/Fixtures/gfortran_fedit.txt`: about 12,000 values printed by gfortran in F15.7, F7.2, F4.2 and F5.1.
+
+## Source mapping (`pipeline/build_mapping.py`)
+`python3 -m pipeline.build_mapping` writes `out/mapping.json`: `[{"fortran": {"file", "start", "end"}, "csharp": {"file", "start", "end", "member"}, "note"?}]`. C# line numbers are found from text anchors, not typed by hand; the script fails if an anchor disappears or if any executable Fortran line (from `out/coverage`) is not inside a mapped range. Run it after editing the C#.

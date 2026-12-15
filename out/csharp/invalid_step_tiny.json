@@ -1,0 +1,22 @@
+{
+  "case_id": "invalid_step_tiny",
+  "compiler": ".NET SDK 8.0.134; runtime: .NET 8.0.34; configuration: Release",
+  "exit_code": 2,
+  "inputs": {
+    "coe": 1.01,
+    "const1": 0.0007859503362,
+    "feei_deg": 0.05,
+    "gammai_min": 5.0,
+    "n1": 20,
+    "ng": 2,
+    "nmis": 2,
+    "pn": 10.0,
+    "pressure_angle_deg": 20.0,
+    "r": 350.0,
+    "rmpg": 2.0
+  },
+  "outputs": {},
+  "stderr": "ERROR: The pinion step gives 721 table positions; the legacy program's arrays (DIMENSION Z(99), ERR(99), ERROR(99)) hold at most 99. The original program overruns these arrays for such inputs, so no result is produced.\n",
+  "stdout": "",
+  "substitutions": []
+}
