@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.tsbuildinfo
+ai-run/oracle/*.so
+ai-run/oracle/cov/
+ai-run/out/fortran/

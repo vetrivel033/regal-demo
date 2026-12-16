@@ -1,0 +1,15 @@
+{
+  "routine": "DECOMP\u002BSOLVE",
+  "trials": 20000,
+  "by_kind": {
+    "random": 3949,
+    "small_integer": 4099,
+    "zero_column": 3984,
+    "repeated_row": 3950,
+    "all_zero": 4018
+  },
+  "flagged_singular": 11491,
+  "mismatching_trials": 0,
+  "examples": [],
+  "rule": "bit-exact on A, IPVT, WORK, COND, solution"
+}

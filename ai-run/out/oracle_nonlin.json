@@ -1,0 +1,9 @@
+{
+  "routine": "NONLIN",
+  "trials": 5000,
+  "converged_trials": 4374,
+  "not_converged_trials": 626,
+  "mismatching_trials": 0,
+  "examples": [],
+  "rule": "bit-exact on X, Y, A, contact points"
+}

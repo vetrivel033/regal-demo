@@ -1,0 +1,18 @@
+{
+  "id": "ai_random_036",
+  "kind": "ai_generated",
+  "inputs": {
+    "pn": 20.414,
+    "n1": 12,
+    "rmpg": 1.283,
+    "pressure_angle_deg": 20.0,
+    "coe": 1.0015,
+    "r": 130.3,
+    "const1": 0.001330455,
+    "nmis": 2,
+    "ng": 3,
+    "gammai_min": 12.18,
+    "feei_deg": 1.5
+  },
+  "source_note": "AI-generated random sweep within typical spur gear ranges (seed 7)"
+}

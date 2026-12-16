@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tca.Calc", "Tca.Calc\Tca.Calc.csproj", "{55A949DE-03E7-4920-B10D-16409FA96652}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tca.Runner", "Tca.Runner\Tca.Runner.csproj", "{596E1F1B-C607-49A5-8861-9C8FBB09C98F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tca.Oracle.Tests", "Tca.Oracle.Tests\Tca.Oracle.Tests.csproj", "{EB323E05-AD15-48DF-A66D-3AB5067827D5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{55A949DE-03E7-4920-B10D-16409FA96652}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55A949DE-03E7-4920-B10D-16409FA96652}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55A949DE-03E7-4920-B10D-16409FA96652}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55A949DE-03E7-4920-B10D-16409FA96652}.Release|Any CPU.Build.0 = Release|Any CPU
+		{596E1F1B-C607-49A5-8861-9C8FBB09C98F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{596E1F1B-C607-49A5-8861-9C8FBB09C98F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{596E1F1B-C607-49A5-8861-9C8FBB09C98F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{596E1F1B-C607-49A5-8861-9C8FBB09C98F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB323E05-AD15-48DF-A66D-3AB5067827D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB323E05-AD15-48DF-A66D-3AB5067827D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB323E05-AD15-48DF-A66D-3AB5067827D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB323E05-AD15-48DF-A66D-3AB5067827D5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
