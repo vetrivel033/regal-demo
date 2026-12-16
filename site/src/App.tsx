@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AiRun } from './pages/AiRun';
 import { AssessmentMap } from './pages/AssessmentMap';
+import { HowItWorks } from './pages/HowItWorks';
 import { LogicExplorer } from './pages/LogicExplorer';
 import { Overview } from './pages/Overview';
 import { SideBySide } from './pages/SideBySide';
@@ -8,7 +9,8 @@ import { Validation } from './pages/Validation';
 import { useRoute } from './lib/router';
 
 const PAGES = [
-  { path: '/', name: 'Overview', el: <Overview /> },
+  { path: '/', name: 'How it works', el: <HowItWorks /> },
+  { path: '/overview', name: 'Overview', el: <Overview /> },
   { path: '/explorer', name: 'Logic explorer', el: <LogicExplorer /> },
   { path: '/side-by-side', name: 'Side by side', el: <SideBySide /> },
   { path: '/validation', name: 'Validation', el: <Validation /> },

@@ -195,3 +195,32 @@ details.doc summary { cursor: pointer; font-weight: 600; }
 .flow-svg .node.notrun rect { fill: var(--notrun-bg); stroke: var(--notrun); stroke-dasharray: 3 2; }
 .flow-svg .node.sel rect { stroke: var(--accent); stroke-width: 2.5; }
 .flow-svg .callg text { font-family: var(--mono); font-size: 12px; }
+
+/* How it works: chevron flow */
+.chevrons { list-style: none; display: flex; margin: 18px 0 8px; padding: 0; gap: 0; }
+.chev { flex: 1; margin-left: -14px; }
+.chev:first-child { margin-left: 0; }
+.chev a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px 30px 14px 34px; color: var(--ink); text-decoration: none;
+  background: var(--accent-soft); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); }
+.chev:first-child a { padding-left: 18px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+.chev:nth-child(even) a { background: #d6e3ef; }
+.chev a:hover { background: #c7d8ea; }
+.chev-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem; flex: none; }
+.chev-t { font-weight: 650; line-height: 1.25; }
+.chev-who { display: flex; flex-wrap: wrap; gap: 4px; }
+.who { display: inline-block; font-size: 0.72rem; font-weight: 650; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.who-ai { background: #ece4f7; color: #5b2a91; }
+.who-original { background: var(--ran-bg); color: var(--ran); }
+.who-people { background: var(--warn-bg); color: var(--warn); }
+.legend-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.85rem; color: var(--muted); margin: 6px 0 4px; }
+.legend-who .who { margin-left: 8px; }
+.legend-who .who:first-child { margin-left: 0; }
+.stages { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.stage { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; scroll-margin-top: 60px; }
+.stage-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stage-head h2 { margin: 0; padding: 0; border: none; font-size: 1.1rem; }
+.stage-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 8px; }
+.stage-body h3 { margin: 0 0 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.stage-body p { margin: 0 0 6px; font-size: 0.95rem; }
+.stage-result { background: #f6f8fa; border-radius: 4px; padding: 8px 10px; }
+@media (max-width: 900px) { .chevrons { flex-direction: column; } .chev { margin-left: 0; margin-top: -6px; } .stage-body { grid-template-columns: 1fr; } }

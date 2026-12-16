@@ -16,7 +16,7 @@ export function AssessmentMap() {
   const rows: Row[] = [
     {
       deliverable: 'Application inventory and build baseline',
-      demo: <>The program's origin, licence position and every change needed to compile it (<a href={href('/')}>Overview: provenance and transcription log</a>); the exact compiler and flags (<a href={href('/validation')}>Validation: environment</a>).</>,
+      demo: <>The program's origin, licence position and every change needed to compile it (<a href={href('/overview')}>Overview: provenance and transcription log</a>); the exact compiler and flags (<a href={href('/validation')}>Validation: environment</a>).</>,
       adds: 'The same record for each of your programs: source location, compiler and flags, build steps, and what it takes to get a reproducible build.',
     },
     {
@@ -46,7 +46,7 @@ export function AssessmentMap() {
     },
     {
       deliverable: 'Risk register',
-      demo: <>{findings} findings in the original code (for example unchecked inputs and an array overrun) and the discrepancy register{categories.length ? <> (category used here: {categories.map((c, i) => <Fragment key={c}>{i > 0 ? ', ' : ''}<code>{c}</code></Fragment>)})</> : null} (<a href={href('/')}>Overview: findings</a>; <a href={href('/validation', { })}>Validation</a>).</>,
+      demo: <>{findings} findings in the original code (for example unchecked inputs and an array overrun) and the discrepancy register{categories.length ? <> (category used here: {categories.map((c, i) => <Fragment key={c}>{i > 0 ? ', ' : ''}<code>{c}</code></Fragment>)})</> : null} (<a href={href('/overview')}>Overview: findings</a>; <a href={href('/validation', { })}>Validation</a>).</>,
       adds: 'Risks across the programs: behaviour that must be preserved or approved for change, missing requirements, environment differences, and gaps in test coverage.',
     },
   ];

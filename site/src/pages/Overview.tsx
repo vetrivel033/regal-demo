@@ -33,6 +33,7 @@ export function Overview() {
             <li>It is not Regal Rexnord code and has no connection to Regal Rexnord.</li>
             <li>Every result on this site is precomputed. We ran the original Fortran ({v.environment.fortran_compiler}) and the C# conversion
               ({v.environment.csharp_compiler}) on each test case, recorded which lines executed, and compared the outputs. Nothing runs live.</li>
+            <li>The C# conversion was written by an AI coding agent (Claude), not by hand. It was checked by running the original Fortran on the same inputs and comparing the answers; no AI judged the results.</li>
             <li>The plain-English notes were drafted with AI help. Each one is tagged <span className="badge verified">Verified</span> (checked against the code and
               execution evidence) or <span className="badge unverified">Unverified</span>; {verified} of {data.notes.length} are verified.</li>
             <li>This is a demonstration of method. It is not a claim of prior Fortran migration work.</li>
