@@ -20,7 +20,7 @@ The C# conversion matched the original Fortran **bit for bit** in every check, o
 | 6. 100 AI-generated cases, full-precision trace, parallel-call finding | 06:39:12 | 0.9 min |
 | 7. Evidence write-up | 06:40:19 | 1.1 min |
 
-**About 10 minutes of agent time, end to end, for 478 lines of Fortran.** Human time: zero so far. The engineering review of this pack is still to do, and it is the real cost (see "What this does and does not show").
+**About 9 minutes of agent time from the first logged step to the evidence pack (10 minutes counting the compiler install), for 478 lines of Fortran.** Human time: zero so far. The engineering review of this pack is still to do, and it is the real cost (see "What this does and does not show").
 
 **AI cost:** not measurable from inside the session. The token count for this run is in the Claude account's usage view. My estimate, not measured: a few tens of dollars at most for a program this size; the published 140K-line NICAM port cost about USD 5,600.
 

@@ -28,3 +28,16 @@ for f in sorted(files):
 print(f"copied {len(files)} C# files")
 PY
 echo "exported to $DEST"
+
+# Timed AI conversion run (ai-run/): result files only.
+mkdir -p "$DEST/ai-run"
+for f in whole_program oracle_func oracle_nonlin oracle_decomp_solve oracle_full_precision_trace oracle_parallel mutations routine_coverage; do
+  cp "$ROOT/ai-run/out/$f.json" "$DEST/ai-run/"
+done
+python3 - "$ROOT/ai-run/timing.log" "$DEST/ai-run/timing.json" <<'PY'
+import json, re, sys
+toks = open(sys.argv[1]).read().split()
+stages = [{"label": a, "at": b} for a, b in zip(toks[::2], toks[1::2]) if re.match(r"\d{4}-\d\d-\d\dT", b)]
+json.dump({"stages": stages}, open(sys.argv[2], "w"), indent=2)
+PY
+echo "exported ai-run results"

@@ -1,0 +1,8 @@
+{
+  "routine": "FUNC",
+  "trials": 20000,
+  "nan_trials": 4,
+  "mismatching_trials": 0,
+  "examples": [],
+  "rule": "bit-exact, NaN==NaN"
+}

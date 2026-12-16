@@ -1,0 +1,14 @@
+{
+  "executable_lines": 159,
+  "lines_run": 159,
+  "branch_outcomes": 78,
+  "branch_outcomes_taken": 77,
+  "untaken": [
+    {
+      "line": 422,
+      "source": "IF (COND.LT.1.D0) COND=1.D0",
+      "taken": 0
+    }
+  ],
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+}

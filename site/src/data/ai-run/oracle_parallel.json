@@ -1,0 +1,16 @@
+{
+  "routine": "FUNC",
+  "fortran_one_caller": {
+    "calls": 40000,
+    "wrong": 0
+  },
+  "fortran_two_callers": {
+    "calls": 40000,
+    "wrong": 15833
+  },
+  "csharp_two_callers": {
+    "calls": 40000,
+    "wrong": 0
+  },
+  "note": "A call is wrong if its results differ, bit for bit, from the C# routine run alone on the same inputs. Fortran counts depend on thread timing and vary between runs."
+}

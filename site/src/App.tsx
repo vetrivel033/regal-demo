@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { AiRun } from './pages/AiRun';
 import { AssessmentMap } from './pages/AssessmentMap';
 import { LogicExplorer } from './pages/LogicExplorer';
 import { Overview } from './pages/Overview';
@@ -11,6 +12,7 @@ const PAGES = [
   { path: '/explorer', name: 'Logic explorer', el: <LogicExplorer /> },
   { path: '/side-by-side', name: 'Side by side', el: <SideBySide /> },
   { path: '/validation', name: 'Validation', el: <Validation /> },
+  { path: '/ai-run', name: 'AI run', el: <AiRun /> },
   { path: '/assessment', name: 'Assessment map', el: <AssessmentMap /> },
 ];
 

@@ -1,0 +1,36 @@
+{
+  "stages": [
+    {
+      "label": "start",
+      "at": "2026-12-16T06:31:23Z"
+    },
+    {
+      "label": "setup-done",
+      "at": "2026-12-16T06:31:34Z"
+    },
+    {
+      "label": "explain+rulebook-done",
+      "at": "2026-12-16T06:32:47Z"
+    },
+    {
+      "label": "convert+routine-oracle-first-pass",
+      "at": "2026-12-16T06:36:36Z"
+    },
+    {
+      "label": "whole-program-harness-written",
+      "at": "2026-12-16T06:37:47Z"
+    },
+    {
+      "label": "whole-program-first-pass-28of29-identical",
+      "at": "2026-12-16T06:38:16Z"
+    },
+    {
+      "label": "found-COMMON-race-in-parallel-tests",
+      "at": "2026-12-16T06:39:12Z"
+    },
+    {
+      "label": "evidence-written",
+      "at": "2026-12-16T06:40:19Z"
+    }
+  ]
+}

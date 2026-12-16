@@ -17,13 +17,13 @@ Routine-level coverage is gcov `-b` on the Fortran library while the routine che
 
 ## Is the check sharp enough? Planted bugs
 
-Each bug below was put into the C# on purpose, then the checks were run. All three were caught.
+Each bug below was put into the C# on purpose, then the checks were run (`mutation_check.py`, result in `out/mutations.json`). All three were caught. The last column shows how many of the 129 printed reports stayed identical with the bug in: a printed-output comparison alone would have missed the first bug completely.
 
-| Planted change | Caught by |
-|---|---|
-| "Fix" DECOMP line 400 to the textbook `WORK(I)` | DECOMP check |
-| Rewrite `-(RP+RG)*SFP` as `-RP*SFP - RG*SFP` (same algebra, different rounding) | FUNC and NONLIN checks |
-| Forward instead of backward difference in NONLIN line 274 | NONLIN check |
+| Planted change | Caught by | Printed reports still identical |
+|---|---|---|
+| "Fix" DECOMP line 400 to the textbook `WORK(I)` | DECOMP check | 128 of 129 (unchanged) |
+| Rewrite `-(RP+RG)*SFP` as `-RP*SFP - RG*SFP` (same algebra, different rounding) | FUNC, NONLIN and trace checks | 124 of 129 |
+| Forward instead of backward difference in NONLIN line 274 | NONLIN and trace checks | 6 of 129 |
 
 The second one matters most: a reviewer reading the code would accept it, and the printed 7-decimal report might not show it. Only the full-precision check catches it.
 
@@ -50,7 +50,7 @@ The second one matters most: a reviewer reading the code would accept it, and th
 |---|---|---|---|
 | 1 | Case `invalid_step_tiny` (output step 0.05 degree): the original needs 721 angles in 99-element arrays, writes past the end and crashes (exit -11, partial report). The C# stops before computing, with exit code 2 and a message saying why. | Existing legacy defect | Regal: keep the guard, enlarge the arrays, or limit the input |
 | 2 | Line 400 `WORK(K)` differs from the published algorithm (`WORK(I)`). Only affects `COND`, which nothing uses. Kept as is. | Existing legacy defect (no effect on results) | Regal: confirm keep |
-| 3 | **The original cannot be called by two users at once.** Its state lives in COMMON blocks, one copy per process. When the checks ran in parallel against the Fortran library, 20 FUNC calls and 78 whole-program solves gave wrong answers. With checks run one at a time: 0. The C# keeps state per call and has no such limit. | Test environment (and a real limit if the Fortran is ever wrapped as a shared service) | LCM: run Fortran calls one at a time or in separate processes. Regal: note for any "wrap the Fortran" option |
+| 3 | **The original cannot be called by two users at once.** Its state lives in COMMON blocks, one copy per process. When the checks ran in parallel against the Fortran library, 20 FUNC calls and 78 whole-program solves gave wrong answers. With checks run one at a time: 0. A controlled test (`ParallelOracleTests`, result in `out/oracle_parallel.json`) now measures it directly: two callers at once give thousands of wrong answers out of 40,000 FUNC calls (the exact count varies with thread timing); one caller gives 0; the C# with two callers gives 0. The C# keeps state per call and has no such limit. | Test environment (and a real limit if the Fortran is ever wrapped as a shared service) | LCM: run Fortran calls one at a time or in separate processes. Regal: note for any "wrap the Fortran" option |
 | 4 | DECOMP line 422 `IF (COND.LT.1.D0)` never taken: the estimate is at least 1 in exact arithmetic, so only rounding could trigger it. 20,000 matrices did not. | Unreachable defensive guard, translated literally | None |
 | 5 | Line 152 has one gfortran-generated branch (zero-trip check of `J=7,11`) that can never be taken. | Compiler artefact | None |
 

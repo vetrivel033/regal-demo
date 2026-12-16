@@ -1,0 +1,51 @@
+{
+  "mutations": [
+    {
+      "id": "decomp_line400_textbook",
+      "description": "\"Fix\" DECOMP line 400 to the textbook WORK(I), as a reviewer might",
+      "caught": true,
+      "failing_checks": [
+        "Decomp_and_Solve_match_Fortran_bit_for_bit"
+      ],
+      "printed_report_check": {
+        "cases": 129,
+        "report_text_identical": 128
+      }
+    },
+    {
+      "id": "func_line226_reorder",
+      "description": "Rewrite -(RP+RG)*SFP as -RP*SFP - RG*SFP in FUNC line 226 (same algebra, different rounding)",
+      "caught": true,
+      "failing_checks": [
+        "Every_solve_matches_Fortran_NONLIN_bit_for_bit",
+        "Two_callers_at_once",
+        "Func_matches_Fortran_bit_for_bit",
+        "Nonlin_matches_Fortran_bit_for_bit"
+      ],
+      "printed_report_check": {
+        "cases": 129,
+        "report_text_identical": 124
+      }
+    },
+    {
+      "id": "nonlin_line274_forward_difference",
+      "description": "Forward instead of backward difference for the Jacobian in NONLIN line 274",
+      "caught": true,
+      "failing_checks": [
+        "Every_solve_matches_Fortran_NONLIN_bit_for_bit",
+        "Nonlin_matches_Fortran_bit_for_bit"
+      ],
+      "printed_report_check": {
+        "cases": 129,
+        "report_text_identical": 6
+      }
+    }
+  ],
+  "caught": 3,
+  "planted": 3,
+  "clean_run_passes": true,
+  "clean_printed_report_check": {
+    "cases": 129,
+    "report_text_identical": 128
+  }
+}

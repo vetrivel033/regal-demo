@@ -1,0 +1,8 @@
+{
+  "cases": 128,
+  "skipped_array_overrun": 1,
+  "solves": 7754,
+  "mismatches": 0,
+  "examples": [],
+  "rule": "bit-exact X(1..11) after every NONLIN call"
+}
